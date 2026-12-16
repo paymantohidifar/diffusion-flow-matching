@@ -1,1 +1,1 @@
-Building diffusion/flow-matching models from scratch
+# Building diffusion/flow-matching models from scratch
