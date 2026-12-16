@@ -1,0 +1,47 @@
+[project]
+name = "diffusion-fm"
+version = "0.1.0"
+description = "Diffusion and flow matching notebooks"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "tqdm",
+    "celluloid",
+    "jupyter",
+    "ipython",
+]
+
+[project.optional-dependencies]
+cpu = [
+    "torch",
+]
+gpu = [
+    "torch",
+]
+
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "gpu" },
+    ],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-gpu", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-gpu"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
